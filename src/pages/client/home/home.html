@@ -1,16 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Store - Bienvenido</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 20px;
+    }
+    h1 { color: #ff6347; font-size: 32px; }
+    p { color: #555; font-size: 16px; }
+    .btn-catalogo {
+      display: inline-block;
+      padding: 14px 32px;
+      background-color: #ff6347;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      transition: background-color 0.2s ease;
+    }
+    .btn-catalogo:hover { background-color: #e5533d; }
+    #logoutButton {
+      padding: 10px 20px;
+      background: none;
+      border: 2px solid #ff6347;
+      color: #ff6347;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    #logoutButton:hover {
+      background-color: #ff6347;
+      color: white;
+    }
+  </style>
 </head>
 
 <body>
-    <h1>Hola desde el cliente</h1>
-    <button id="logoutButton">Logout</button>
-    <script type="module" src="./home.ts"></script>
+  <h1>🍕 Food Store</h1>
+  <p>Bienvenido. ¿Qué querés hacer hoy?</p>
+  <a class="btn-catalogo" href="/src/pages/store/home/home.html">Ver catálogo de productos</a>
+  <button id="logoutButton">Cerrar sesión</button>
+
+  <script type="module" src="./home.ts"></script>
 </body>
 
 </html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Store - Carrito</title>
+  <link rel="stylesheet" href="./cart.css" />
+</head>
+
+<body>
+
+  <header>
+    <h1>🍕 Food Store</h1>
+    <nav>
+      <a href="../home/home.html">← Seguir comprando</a>
+      <button id="btn-logout">Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <main>
+    <h2>🛒 Mi carrito</h2>
+
+    <p id="mensaje-carrito-vacio">
+      Tu carrito está vacío.<br />
+      <a href="../home/home.html">Ir al catálogo</a>
+    </p>
+
+    <div id="lista-carrito"></div>
+
+    <div id="resumen-total">
+      <div>
+        <span class="total-label">Total:</span>
+        <span class="total-valor" id="total-valor">$0</span>
+      </div>
+      <div class="acciones-carrito">
+        <button class="btn-vaciar" id="btn-vaciar">Vaciar carrito</button>
+        <a class="btn-seguir" href="../home/home.html">Seguir comprando</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Food Store. Todos los derechos reservados.</p>
+  </footer>
+
+  <script type="module" src="./cart.ts"></script>
+
+</body>
+
+</html>

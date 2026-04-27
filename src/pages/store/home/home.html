@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Store - Catálogo</title>
+  <link rel="stylesheet" href="./home.css" />
+</head>
+
+<body>
+
+  <header>
+    <h1>🍕 Food Store</h1>
+    <nav>
+      <a href="../cart/cart.html" id="link-carrito">🛒 Ver carrito</a>
+      <button id="btn-logout">Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+
+    <aside>
+      <h2>Categorías</h2>
+      <ul id="lista-categorias">
+        <li><a href="#" data-categoria="todas" class="activo">Todas</a></li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <section class="seccion-busqueda">
+        <h2>Buscar productos</h2>
+        <div class="form-busqueda">
+          <input
+            type="search"
+            id="input-busqueda"
+            placeholder="Ej: pizza, hamburguesa..."
+            autocomplete="off"
+          />
+          <button class="btn-limpiar" id="btn-limpiar">Limpiar</button>
+        </div>
+      </section>
+
+      <section class="seccion-productos">
+        <h2>Productos</h2>
+        <div id="contenedor-productos"></div>
+        <p id="mensaje-sin-resultados">No se encontraron productos para tu búsqueda.</p>
+      </section>
+
+    </main>
+
+  </div>
+
+  <div id="toast"></div>
+
+  <footer>
+    <p>© 2026 Food Store. Todos los derechos reservados.</p>
+  </footer>
+
+  <script type="module" src="./home.ts"></script>
+
+</body>
+
+</html>

@@ -1,17 +1,58 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Store – Panel Admin</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 20px;
+    }
+    h1 { color: #333; font-size: 28px; }
+    p { color: #555; font-size: 15px; }
+    .badge-admin {
+      background-color: #333;
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+    #logoutButton {
+      padding: 10px 24px;
+      background: none;
+      border: 2px solid #ff6347;
+      color: #ff6347;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    #logoutButton:hover {
+      background-color: #ff6347;
+      color: white;
+    }
+  </style>
 </head>
 
 <body>
-    <h1>Hola desde la vista de admin</h1>
-    <button id="logoutButton">Logout</button>
-    <script type="module" src="./home.ts"></script>
-</body>
+  <span class="badge-admin">ADMINISTRADOR</span>
+  <h1>🍕 Food Store</h1>
+  <p>Panel de administración</p>
+  <button id="logoutButton">Cerrar sesión</button>
 
+  <script type="module" src="./home.ts"></script>
+</body>
 
 </html>

@@ -1,83 +1,117 @@
-# Proyecto: Protección de Rutas (Educativo)
+# Food Store – Primer Parcial Programación III
 
-## ✍️ Descripción
+## Descripción
 
-Este es un proyecto de demostración creado con fines educativos para ilustrar un mecanismo básico de protección de rutas en el lado del cliente (frontend) utilizando **Vite** y **TypeScript**.
+**Food Store** es una aplicación frontend de tienda de comidas desarrollada con HTML5, CSS3, TypeScript y Vite. Permite a los usuarios autenticados navegar el catálogo de productos, buscar por nombre, filtrar por categoría y gestionar un carrito de compras con persistencia en `localStorage`.
 
-El objetivo es mostrar cómo se puede restringir el acceso a ciertas páginas según el rol de un usuario (por ejemplo, `ADMIN` o `CLIENT`).
-
----
-
-## ⚠️ ¡Importante! Nivel de Seguridad
-
-La protección de rutas implementada en este proyecto **NO ES SEGURA** y no debe utilizarse en un entorno de producción.
-
-- **Razón**: La lógica de autenticación se basa en datos guardados en `localStorage` en el navegador del usuario.
-- **Riesgo**: Cualquier usuario con conocimientos técnicos básicos puede abrir las herramientas de desarrollador del navegador para inspeccionar, modificar o eliminar los datos de `localStorage`, obteniendo así acceso no autorizado a rutas protegidas.
-
-Este enfoque es útil únicamente para fines de aprendizaje y para prototipos de bajo riesgo. La seguridad real debe implementarse en el **backend**.
+Proyecto desarrollado como entrega del **Primer Parcial de Programación III** – Tecnicatura Universitaria en Programación (UTN – A Distancia).
 
 ---
 
-## 🚀 Instalación y Uso
+## Funcionalidades
 
-Se recomienda usar `pnpm` como gestor de paquetes para mayor eficiencia en el manejo de dependencias.
+- **Login** con roles: cliente y administrador
+- **Catálogo de productos** cargado dinámicamente desde datos en TypeScript
+- **Búsqueda en tiempo real** de productos por nombre
+- **Filtrado por categoría** desde el menú lateral
+- **Carrito de compras** con persistencia en `localStorage`:
+  - Agregar productos
+  - Modificar cantidades
+  - Eliminar ítems individuales
+  - Vaciar el carrito completo
+  - Cálculo automático del total
+- **Protección de rutas** según rol del usuario
 
-### 1. Instalar pnpm
+---
 
-Si no tienes `pnpm` instalado, puedes hacerlo fácilmente a través de `npm` (que viene con Node.js) ejecutando el siguiente comando en tu terminal:
+## Instrucciones para ejecutarlo
+
+### Requisitos previos
+
+- [Node.js](https://nodejs.org/) instalado
+- `pnpm` como gestor de paquetes (recomendado por la cátedra)
+
+Si no tenés `pnpm` instalado:
 
 ```bash
 npm install -g pnpm
 ```
 
-### 2. Instalar Dependencias del Proyecto
-
-Una vez en la carpeta raíz del proyecto, instala las dependencias necesarias con `pnpm`:
+### Pasos
 
 ```bash
+# 1. Clonar el repositorio
+git clone https://github.com/chiro45/proteger_rutas
+cd proteger_rutas
+
+# 2. Instalar dependencias
 pnpm install
-```
 
-### 3. Ejecutar el Proyecto
-
-Para iniciar el servidor de desarrollo de Vite, ejecuta:
-
-```bash
+# 3. Iniciar el servidor de desarrollo
 pnpm dev
 ```
 
-La aplicación estará disponible en la URL que aparezca en la terminal (generalmente `http://localhost:5173`).
+La aplicación estará disponible en: **http://localhost:5173**
 
 ---
 
-## ⚙️ ¿Cómo Funciona la Protección de Rutas?
+## Credenciales de acceso
 
-El mecanismo es simple y se gestiona desde el código TypeScript en la carpeta `src/utils`:
+> El sistema de login no valida credenciales reales en esta instancia (el foco del parcial es la lógica frontend). Podés ingresar cualquier valor en email y contraseña.
 
-1.  **Inicio de Sesión**: Cuando un usuario se "loguea", su información (incluido su rol) se guarda como un string JSON en `localStorage`.
-2.  **Carga de Página Protegida**: Cada vez que se intenta cargar una página protegida (ej. la página de Administrador), se ejecuta un script de verificación (`checkAuhtUser` en `src/utils/auth.ts`).
-3.  **Verificación**: El script comprueba:
-    - Si existe un usuario en `localStorage`. Si no, redirige al login.
-    - Si el rol del usuario guardado coincide con el rol requerido para acceder a esa página. Si no coincide, lo redirige a una página de acceso denegado o a su "home" correspondiente.
-4.  **Cierre de Sesión (Logout)**: Al cerrar sesión, la información del usuario se elimina de `localStorage`.
+| Campo | Valor |
+|-------|-------|
+| Correo electrónico | cualquier email válido (ej: `usuario@test.com`) |
+| Contraseña | cualquier valor (ej: `1234`) |
+| Rol | **Cliente** → accede al catálogo / **Admin** → accede al panel de administración |
 
 ---
 
-## 📁 Estructura del Proyecto
+## Cómo usar la aplicación
+
+1. Accedé a `http://localhost:5173` → te redirige al **login**
+2. Ingresá cualquier email y contraseña, seleccioná el rol **Cliente** y hacé click en **Ingresar**
+3. Desde la pantalla de bienvenida, hacé click en **"Ver catálogo de productos"**
+4. En el catálogo podés:
+   - Buscar productos por nombre en el campo de búsqueda
+   - Filtrar por categoría desde el menú lateral
+   - Agregar productos al carrito con el botón "Agregar al carrito"
+5. Hacé click en **"Ver carrito"** para revisar tu selección y el total
+
+---
+
+## Estructura del proyecto
 
 ```
-/
-├── src/
-│   ├── pages/                # Contiene las páginas de la aplicación
-│   │   ├── admin/            # Páginas solo para administradores
-│   │   ├── auth/             # Páginas de autenticación (login, registro)
-│   │   └── client/           # Páginas solo para clientes
-│   ├── types/                # Define las interfaces y tipos (IUser, Rol)
-│   └── utils/                # Lógica reutilizable
-│       ├── auth.ts           # Función principal de verificación de rol y sesión
-│       ├── localStorage.ts   # Funciones para leer/escribir en localStorage
-│       └── navigate.ts       # Función para redirigir al usuario
-├── package.json              # Dependencias y scripts
-└── README.md                 # Este archivo
+src/
+├── data/
+│   └── data.ts              ← Datos de productos y categorías
+├── pages/
+│   ├── admin/home/          ← Panel del administrador
+│   ├── auth/
+│   │   ├── login/           ← Inicio de sesión
+│   │   └── registro/        ← Registro de usuarios
+│   ├── client/home/         ← Bienvenida del cliente
+│   └── store/
+│       ├── home/            ← Catálogo (búsqueda + filtros)
+│       └── cart/            ← Carrito de compras
+├── types/
+│   ├── product.ts           ← Interfaces Product y CartItem
+│   ├── category.ts          ← Interface ICategory
+│   ├── IUser.ts             ← Interface IUser
+│   └── Rol.ts               ← Type Rol
+└── utils/
+    ├── auth.ts              ← Protección de rutas y logout
+    ├── localStorage.ts      ← Manejo de sesión en localStorage
+    └── navigate.ts          ← Función de navegación
 ```
+
+---
+
+## Tecnologías utilizadas
+
+- HTML5
+- CSS3
+- TypeScript
+- Vite (bundler)
+- localStorage (persistencia del carrito)
