@@ -41,8 +41,8 @@ npm install -g pnpm
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/chiro45/proteger_rutas
-cd proteger_rutas
+git clone https://github.com/CorzoMatias/food-store-parcial.git
+cd food-store-parcial
 
 # 2. Instalar dependencias
 pnpm install
